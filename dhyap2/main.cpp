@@ -4,9 +4,6 @@
 
 using namespace std;
 
-// One console UI for both games. Only the way a human types a move differs:
-//   piece_moving = true  -> "FROM row col, TO row col"  (4x4)
-//   piece_moving = false -> "row col"                   (Pyramid)
 class GameConsoleUI : public bgf::ConsoleUI<char> {
     bool piece_moving;
 
@@ -24,7 +21,7 @@ public:
 
             if (type == bgf::PlayerType::HUMAN)
                 players[i] = make_shared<bgf::Player<char>>(name, symbol, type);
-            else   // RANDOM and AI both use the framework's RandomPlayer
+            else   
                 players[i] = make_shared<bgf::RandomPlayer<char>>(name, symbol);
         }
         return players;
@@ -42,7 +39,7 @@ public:
             cin >> r >> c;
         }
 
-        if (!cin) {   // bad input -> engine will say "Invalid move"
+        if (!cin) {   
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
             return nullopt;
@@ -52,7 +49,7 @@ public:
     }
 };
 
-// Works for any board type: build the pieces and hand them to the framework's GameEngine.
+
 template <typename BoardType>
 void play(bool piece_moving) {
     auto board = make_shared<BoardType>();
