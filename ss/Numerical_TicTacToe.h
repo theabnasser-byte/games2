@@ -15,7 +15,7 @@ public:
     std::unique_ptr<bgf::Board<int>> clone() const override;
 };
 
-// Console UI: shows blanks instead of 0 and asks for "row col number".
+
 class NumericalUI : public bgf::ConsoleUI<int> {
 public:
     NumericalUI();
