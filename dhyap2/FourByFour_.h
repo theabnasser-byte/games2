@@ -1,8 +1,7 @@
 #pragma once
 #include "BoardGame_Framework.h"
 
-// 4x4 Tic-Tac-Toe: each player has 4 pieces, moves one piece one step
-// (up/down/left/right) per turn, and wins by lining up 3 pieces.
+
 class FourByFourBoard : public bgf::Board<char> {
 public:
     FourByFourBoard();
