@@ -49,7 +49,7 @@ bool NumericalBoard::is_draw(const bgf::Player<int>&) const {
 
 vector<bgf::Move<int>> NumericalBoard::get_valid_moves(int player_kind) const {
     vector<bgf::Move<int>> moves;
-    int first_number = (player_kind == 1) ? 1 : 2;      // odd: 1,3,5,7,9  even: 2,4,6,8
+    int first_number = (player_kind == 1) ? 1 : 2;      
 
     for (int r = 0; r < 3; ++r)
         for (int c = 0; c < 3; ++c) {
