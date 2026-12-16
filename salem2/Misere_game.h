@@ -1,7 +1,7 @@
 #pragma once
 #include "BoardGame_Framework.h"
 
-// Misere Tic-Tac-Toe: normal 3x3 board, but whoever makes 3 in a row LOSES.
+
 class MisereBoard : public bgf::Board<char> {
     static constexpr char EMPTY = ' ';
 public:
