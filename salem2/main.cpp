@@ -4,7 +4,7 @@
 
 using namespace std;
 
-// One console UI for both games: players are set up the same way and moves are typed as "row col".
+
 class GameConsoleUI : public bgf::ConsoleUI<char> {
 public:
     GameConsoleUI() : bgf::ConsoleUI<char>(3) {}
@@ -19,7 +19,7 @@ public:
 
             if (type == bgf::PlayerType::HUMAN)
                 players[i] = make_shared<bgf::Player<char>>(name, symbol, type);
-            else   // RANDOM and AI both use the framework's RandomPlayer
+            else   
                 players[i] = make_shared<bgf::RandomPlayer<char>>(name, symbol);
         }
         return players;
@@ -29,7 +29,7 @@ public:
         int r = 0, c = 0;
         cout << p.get_name() << " (" << p.get_symbol() << ") enter row col (0-based): ";
 
-        if (!(cin >> r >> c)) {   // bad input -> engine will say "Invalid move"
+        if (!(cin >> r >> c)) {   
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
             return nullopt;
@@ -38,7 +38,7 @@ public:
     }
 };
 
-// Works for any board type: build the pieces and hand them to the framework's GameEngine.
+
 template <typename BoardType>
 void play() {
     auto board = make_shared<BoardType>();
