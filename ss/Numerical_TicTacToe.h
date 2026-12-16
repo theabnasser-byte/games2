@@ -1,12 +1,7 @@
 #pragma once
 #include "BoardGame_Framework.h"
 
-// Numerical Tic-Tac-Toe: 3x3 board, each number 1..9 can be used once.
-// Player 1 places odd numbers, Player 2 places even numbers.
-// Whoever completes a line (row, column or diagonal) that adds up to 15 wins.
-//
-// Framework mapping: Player symbol = player kind (1 = odd, 2 = even),
-//                    Move symbol   = the number being placed.
+
 class NumericalBoard : public bgf::Board<int> {
     static constexpr int EMPTY = 0;
     bool number_used(int number) const;
