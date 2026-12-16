@@ -1,8 +1,7 @@
 #pragma once
 #include "BoardGame_Framework.h"
 
-// Diamond Tic-Tac-Toe: 13 playable cells in a diamond inside a 5x5 grid ('#' = not playable).
-// Win by making a line of 3 AND a line of 4 (different directions) that cross each other.
+
 class DiamondBoard : public bgf::Board<char> {
     static constexpr char EMPTY = ' ';
     static constexpr char WALL  = '#';
