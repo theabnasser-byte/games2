@@ -5,13 +5,13 @@ using namespace std;
 
 namespace {
 
-// A straight run of cells owned by one player, remembering which direction it goes in.
+
 struct Segment {
     int direction;
     vector<pair<int, int>> cells;
 };
 
-// Every run of exactly `len` consecutive cells that all belong to `symbol`.
+
 vector<Segment> find_segments(const vector<vector<char>>& b, char symbol, int len) {
     static const int dirs[4][2] = { {0, 1}, {1, 0}, {1, 1}, {1, -1} };
     int rows = static_cast<int>(b.size());
@@ -39,7 +39,7 @@ bool share_a_cell(const Segment& a, const Segment& b) {
     return false;
 }
 
-} // namespace
+} 
 
 DiamondBoard::DiamondBoard() : bgf::Board<char>(5, 5, WALL) {
     for (int r = 0; r < 5; ++r)
@@ -47,7 +47,7 @@ DiamondBoard::DiamondBoard() : bgf::Board<char>(5, 5, WALL) {
             if (playable(r, c)) board[r][c] = EMPTY;
 }
 
-// Diamond shape: distance from the centre (2,2) is at most 2.
+
 bool DiamondBoard::playable(int r, int c) const {
     return in_bounds(r, c) && abs(r - 2) + abs(c - 2) <= 2;
 }
@@ -72,7 +72,7 @@ bool DiamondBoard::is_win(const bgf::Player<char>& p) const {
     return false;
 }
 
-// Draw = nobody won and there is no free cell left.
+
 bool DiamondBoard::is_draw(const bgf::Player<char>& p) const {
     return !is_win(p) && get_valid_moves(p.get_symbol()).empty();
 }
