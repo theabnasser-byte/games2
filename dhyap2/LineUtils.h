@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
 
-// Returns true if `symbol` fills 3 CONSECUTIVE cells in a row, column or diagonal.
+
 inline bool has_three_in_row(const std::vector<std::vector<char>>& b, char symbol) {
     const int dirs[4][2] = { {0, 1}, {1, 0}, {1, 1}, {1, -1} };   // → ↓ ↘ ↙
     int rows = static_cast<int>(b.size());
