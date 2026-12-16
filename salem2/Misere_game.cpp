@@ -14,7 +14,7 @@ bool MisereBoard::update_board(const bgf::Move<char>& m) {
     return true;
 }
 
-// Nobody "wins" by making a line, they lose instead (the engine then announces the opponent).
+
 bool MisereBoard::is_win(const bgf::Player<char>&) const {
     return false;
 }
@@ -23,7 +23,7 @@ bool MisereBoard::is_lose(const bgf::Player<char>& p) const {
     return has_three_in_row(board, p.get_symbol());
 }
 
-// Draw = board is full and the last player did not make a line.
+
 bool MisereBoard::is_draw(const bgf::Player<char>& p) const {
     return !is_lose(p) && get_valid_moves(p.get_symbol()).empty();
 }
