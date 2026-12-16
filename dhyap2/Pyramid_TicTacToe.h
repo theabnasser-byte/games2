@@ -1,8 +1,7 @@
 #pragma once
 #include "BoardGame_Framework.h"
 
-// Pyramid Tic-Tac-Toe: 3 rows with 1, 3 and 5 playable cells.
-// Win by getting 3 in a row (horizontal, vertical or diagonal).
+
 class PyramidTicTacToeBoard : public bgf::Board<char> {
     bool playable(int r, int c) const;
 public:
